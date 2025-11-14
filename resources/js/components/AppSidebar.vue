@@ -12,6 +12,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import facultyMembers from '@/routes/faculty-members';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { Award, BookOpen, Briefcase, Building2, Calendar, Folder, LayoutGrid, Snail, User } from 'lucide-vue-next';
@@ -33,7 +34,7 @@ const admin: NavItem[] = [
 const manage: NavItem[] = [
     {
         title: 'Faculty Members',
-        href: '#',
+        href: facultyMembers.index(),
         icon: User,
     },
     {
