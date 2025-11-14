@@ -13,7 +13,10 @@ class FacultyMemberController extends Controller
      */
     public function index()
     {
-        return Inertia::render('faculty-members/Index');
+        $facultyMembers = FacultyMember::all();
+        return Inertia::render('faculty-members/Index', [
+            'facultyMembers' => $facultyMembers,
+        ]);
     }
 
     /**
