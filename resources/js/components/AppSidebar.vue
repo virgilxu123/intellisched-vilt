@@ -14,14 +14,42 @@ import {
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { Award, BookOpen, Briefcase, Building2, Calendar, Folder, LayoutGrid, Snail, User } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
+import Profile from '@/pages/settings/Profile.vue';
 
-const mainNavItems: NavItem[] = [
+const admin: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Schedules',
+        href: '#',
+        icon: Calendar,
+    },
+];
+const manage: NavItem[] = [
+    {
+        title: 'Faculty Members',
+        href: '#',
+        icon: User,
+    },
+    {
+        title: 'Subjects',
+        href: '#',
+        icon: BookOpen,
+    },
+    {
+        title: 'Rooms',
+        href: '#',
+        icon: Building2,
+    },
+    {
+        title: 'Designations',
+        href: '#',
+        icon: Briefcase,
     },
 ];
 
@@ -54,7 +82,8 @@ const footerNavItems: NavItem[] = [
         </SidebarHeader>
 
         <SidebarContent>
-            <NavMain :items="mainNavItems" />
+            <NavMain :items="admin" label="Admin" />
+            <NavMain :items="manage" label="Manage" />
         </SidebarContent>
 
         <SidebarFooter>
