@@ -1,28 +1,38 @@
 <script setup lang="ts">
-import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
-import AppLayout from '@/layouts/AppLayout.vue';
-import facultyMembers, { index } from '@/routes/faculty-members';
-import { type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/vue3';
+import FacultyMembersHeader from '@/components/faculty-members/FacultyMembersHeader.vue'
+import FacultyMembersTable from '@/components/faculty-members/FacultyMembersTable.vue'
+import DataTablePagination from '@/components/DataTablePagination.vue'
+import AppLayout from '@/layouts/AppLayout.vue'
+import { index } from '@/routes/faculty-members'
+import { type BreadcrumbItem } from '@/types'
+import { type FacultyMember, type SimplePaginatedData } from '@/types/faculty_member'
+import { Head, router } from '@inertiajs/vue3'
 
-    const breadcrumbs: BreadcrumbItem[] = [
-        {
-            title: 'Faculty Members',
-            href: index.url(),
-        },
-    ];
+const props = defineProps<{
+    facultyMembers: SimplePaginatedData<FacultyMember>
+}>()
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Faculty Members',
+        href: index.url(),
+    },
+]
+
+const handleCreate = () => {
+    // We'll implement this later
+    console.log('Create new faculty member')
+}
 </script>
+
 <template>
     <Head title="Faculty Members" />
     <AppLayout :breadcrumbs="breadcrumbs">
-
-        <div
-            class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
-        >
-            <div
-                class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
-            >
-                
+        <div class="flex h-full flex-1 flex-col gap-4 p-4">
+            <FacultyMembersHeader @create="handleCreate" />
+            <div class="rounded-xl bg-background">
+                <FacultyMembersTable :faculty-members="facultyMembers.data" />
+                <DataTablePagination :pagination="facultyMembers" />
             </div>
         </div>
     </AppLayout>

@@ -11,9 +11,13 @@ class FacultyMemberController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $facultyMembers = FacultyMember::all();
+        $facultyMembers = FacultyMember::query()
+            ->orderBy('last_name')
+            ->orderBy('first_name')
+            ->simplePaginate(10);
+        // dd($facultyMembers);
         return Inertia::render('faculty-members/Index', [
             'facultyMembers' => $facultyMembers,
         ]);
