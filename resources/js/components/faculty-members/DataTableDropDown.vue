@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MoreHorizontal } from 'lucide-vue-next'
+import { MoreHorizontal, Eye, Pencil, Trash2 } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
@@ -25,11 +25,18 @@ function copy(id: string) {
         <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuItem @click="copy(faculty.id)">
+                <Eye class="w-4 h-4 mr-2 text-blue-600" />
                 View
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Edit</DropdownMenuItem>
-            <DropdownMenuItem>Delete</DropdownMenuItem>
+            <DropdownMenuItem>
+                <Pencil class="w-4 h-4 mr-2 text-green-600" />
+                Edit
+            </DropdownMenuItem>
+            <DropdownMenuItem class="text-red-600 focus:text-red-600">
+                <Trash2 class="w-4 h-4 mr-2" />
+                Delete
+            </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>
 </template>

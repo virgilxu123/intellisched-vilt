@@ -13,11 +13,13 @@ class FacultyMemberController extends Controller
      */
     public function index(Request $request)
     {
+        $perPage = $request->input('per_page', 10);
+        
         $facultyMembers = FacultyMember::query()
             ->orderBy('last_name')
             ->orderBy('first_name')
-            ->simplePaginate(10);
-        // dd($facultyMembers);
+            ->paginate($perPage);
+        
         return Inertia::render('faculty-members/Index', [
             'facultyMembers' => $facultyMembers,
         ]);

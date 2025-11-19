@@ -5,5 +5,5 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::middleware('auth')->group(function () {
-    Route::get('faculty-members', [FacultyMemberController::class, 'index'])->name('faculty-members.index');
+    Route::resource('faculty-members', FacultyMemberController::class)->only(['index', 'update']);
 });

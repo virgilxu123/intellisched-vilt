@@ -5,11 +5,12 @@ import DataTablePagination from '@/components/DataTablePagination.vue'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { index } from '@/routes/faculty-members'
 import { type BreadcrumbItem } from '@/types'
-import { type FacultyMember, type SimplePaginatedData } from '@/types/faculty_member'
+import { type FacultyMember } from '@/types/faculty_member'
+import { type PaginatedData } from '@/types/globals'
 import { Head, router } from '@inertiajs/vue3'
 
 const props = defineProps<{
-    facultyMembers: SimplePaginatedData<FacultyMember>
+    facultyMembers: PaginatedData<FacultyMember>
 }>()
 
 const breadcrumbs: BreadcrumbItem[] = [

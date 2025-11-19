@@ -2,7 +2,6 @@
 import {
     FlexRender,
     getCoreRowModel,
-    getPaginationRowModel,
     useVueTable,
     type ColumnDef,
 } from '@tanstack/vue-table'
@@ -28,7 +27,6 @@ const table = useVueTable({
         return props.columns
     },
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
 })
 </script>
 

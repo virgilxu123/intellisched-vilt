@@ -8,11 +8,5 @@ export interface FacultyMember {
     availability: string | null
     created_at: string
 }
-// Laravel SimplePaginator type
-export interface SimplePaginatedData<T> {
-    data: T[]
-    path: string
-    per_page: number
-    next_page_url: string | null
-    prev_page_url: string | null
-}
+
+
